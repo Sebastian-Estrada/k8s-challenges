@@ -1,0 +1,45 @@
+# deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: customer-portal
+  namespace: customer-portal
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: customer-portal        # must match pod labels below
+  template:                       # this is the pod blueprint
+    metadata:
+      labels:
+        app: customer-portal
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.25
+        ports:
+        - containerPort: 80
+        resources:
+          requests:           # guaranteed minimum
+            memory: "128Mi"
+            cpu: "500m"
+          limits:             # hard ceiling
+            memory: "256Mi"
+            cpu: "1000m"
+        envFrom:
+          - configMapRef:
+              name: web-config
+          - secretRef:
+              name: web-secret
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 5    # wait before first check
+          periodSeconds: 10         # check every 10s
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 3
+          periodSeconds: 5

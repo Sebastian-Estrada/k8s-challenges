@@ -1,0 +1,11 @@
+# pvc.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: web-storage
+spec:
+  accessModes:
+  - ReadWriteOnce        # one node at a time
+  resources:
+    requests:
+      storage: 128Mi

@@ -1,0 +1,13 @@
+# service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-service
+  namespace: customer-portal
+spec:
+  selector:
+    app: customer-portal          # targets all pods with this label
+  ports:
+  - port: 80               # service port
+    targetPort: 80         # container port
+  type: ClusterIP

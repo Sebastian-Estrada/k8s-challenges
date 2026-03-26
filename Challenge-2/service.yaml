@@ -1,0 +1,12 @@
+# service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-service
+spec:
+  selector:
+    tier: backend          # targets all pods with this label
+  ports:
+  - port: 80               # service port
+    targetPort: 80         # container port
+  type: ClusterIP
